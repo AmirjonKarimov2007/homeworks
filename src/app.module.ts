@@ -5,6 +5,10 @@ import { UsersModule } from './users/users.module';
 import { Users } from './users/entities/user.entity';
 import { PlaylistsModule } from './playlists/playlists.module';
 import { Playlist } from './playlists/entities/playlist.entity';
+import { SongsModule } from './songs/songs.module';
+import { Song } from './songs/entities/song.entity';
+import { PlaylistSongsModule } from './playlist-songs/playlist-songs.module';
+import { PlaylistSong } from './playlist-songs/entities/playlist-song.entity';
 
 @Module({
   imports: [
@@ -14,21 +18,25 @@ import { Playlist } from './playlists/entities/playlist.entity';
     }),
 
     SequelizeModule.forRoot({
-      dialect:'postgres',
+      dialect: 'postgres',
       host: String(process.env.DB_HOST),
       port: Number(process.env.DB_PORT),
       username: String(process.env.DB_USER),
       password: String(process.env.DB_PASS),
       database: String(process.env.DB_NAME),
-      models: [Users,Playlist],
-      autoLoadModels:true,
-      synchronize:true,
-      logging:false
+      models: [Users, Playlist, Song, PlaylistSong],
+      autoLoadModels: true,
+      synchronize: true,
+      logging: false
     }),
 
     UsersModule,
 
-    PlaylistsModule
+    PlaylistsModule,
+
+    SongsModule,
+
+    PlaylistSongsModule
   ],
   controllers: [],
   providers: [],
